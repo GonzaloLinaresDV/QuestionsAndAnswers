@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo Operativo: Principios de Incendio y Manejo de Extintores en Yacimientos Oil &amp; Gas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            900: '#0f172a',
+                            950: '#090e1a',
+                        },
+                        safety: {
+                            orange: '#f97316',
+                            red: '#ef4444',
+                            amber: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para scrollbars y detalles industriales */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #f97316,
+                #f97316 10px,
+                #0f172a 10px,
+                #0f172a 20px
+            );
+        }
+        mark {
+            background-color: rgba(249, 115, 22, 0.35);
+            color: #ffedd5;
+            padding: 0 3px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-orange-500 selection:text-white min-h-screen flex flex-col">
+
+    <!-- Franja Superior de Seguridad Industrial -->
+    <div class="h-1.5 w-full hazard-stripe"></div>
+
+    <!-- Navegación Principal -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <!-- Logo y Título -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0 border border-orange-400/30">
+                        <!-- Icono Llama / Escudo HSE -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-orange-500/15 text-orange-400 border border-orange-500/30 font-semibold">HSE • UPSTREAM OIL &amp; GAS</span>
+                            <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400">NFPA 10 • API RP 14G • IEC 60079</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg lg:text-xl font-bold text-white leading-tight mt-0.5">
+                            Protocolo Operativo: Principios de Incendio y Manejo de Extintores
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Selector de Modo (Guía Operativa vs Simulador) -->
+                <nav class="flex bg-slate-900 p-1 rounded-xl border border-slate-800 self-start md:self-auto w-full md:w-auto">
+                    <button id="tab-guide" onclick="switchView('guide')" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-orange-600 text-white shadow-md">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        <span>Guía Q&amp;A y Tablas</span>
+                    </button>
+                    <button id="tab-quiz" onclick="switchView('quiz')" class="flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400 hover:text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                        <span>Simulador / Examen</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Tarjetas de Métricas Críticas de Campo (KPIs Operativos) -->
+        <section aria-label="Parámetros críticos de respuesta en campo" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- KPI 1 -->
+            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 relative overflow-hidden group hover:border-orange-500/50 transition-colors">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-orange-500/5 rounded-bl-full"></div>
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Distancia Máx. Clase B</p>
+                        <p class="text-xl sm:text-2xl font-bold text-white font-mono mt-1">9,14 m – 15,25 m</p>
+                        <p class="text-xs text-slate-400 mt-1">Recorrido caminable real (30–50 pies)</p>
+                    </div>
+                    <div class="p-2 rounded-lg bg-orange-500/10 text-orange-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 relative overflow-hidden group hover:border-orange-500/50 transition-colors">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-amber-500/5 rounded-bl-full"></div>
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Distancia de Ataque</p>
+                        <p class="text-xl sm:text-2xl font-bold text-amber-400 font-mono mt-1">1 m – 3 m</p>
+                        <p class="text-xs text-slate-400 mt-1">Siempre a favor del viento y vía libre</p>
+                    </div>
+                    <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 relative overflow-hidden group hover:border-red-500/50 transition-colors">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-red-500/5 rounded-bl-full"></div>
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Límite de Extinción</p>
+                        <p class="text-xl sm:text-2xl font-bold text-red-400 font-mono mt-1">15 – 30 seg</p>
+                        <p class="text-xs text-slate-400 mt-1">Si falla 1er extintor: abortar y evacuar</p>
+                    </div>
+                    <div class="p-2 rounded-lg bg-red-500/10 text-red-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 relative overflow-hidden group hover:border-emerald-500/50 transition-colors">
+                <div class="absolute top-0 right-0 w-16 h-16 bg-emerald-500/5 rounded-bl-full"></div>
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-400">Prueba Hidrostática</p>
+                        <p class="text-xl sm:text-2xl font-bold text-emerald-400 font-mono mt-1">5 / 12 Años</p>
+                        <p class="text-xs text-slate-400 mt-1">5 años (CO₂/Espuma) • 12 años (PQS)</p>
+                    </div>
+                    <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- VISTA 1: GUÍA OPERATIVA Q&A Y TABLAS COMPARATIVAS                     -->
+        <!-- ===================================================================== -->
+        <div id="view-guide" class="space-y-6">
+
+            <!-- Panel de Búsqueda, Filtros y Controles de Acordeón -->
+            <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+                <div class="flex flex-col lg:flex-row gap-3 justify-between">
+                    <!-- Barra de Búsqueda -->
+                    <div class="relative flex-grow">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Buscar norma, agente o parámetro (ej. Purple-K, Zona 0, ESD, JAAB, 1,52 m, cartucho)..." 
+                            class="w-full pl-11 pr-10 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all"
+                        >
+                        <button id="clear-search" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white">
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Botones Expandir / Colapsar Todos -->
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="toggleAllAccordions(true)" class="flex-1 sm:flex-initial px-3.5 py-2.5 bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-colors flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                            </svg>
+                            Expandir todo
+                        </button>
+                        <button onclick="toggleAllAccordions(false)" class="flex-1 sm:flex-initial px-3.5 py-2.5 bg-slate-900 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition-colors flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+                            </svg>
+                            Colapsar todo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pills de Categorías Temáticas -->
+                <div class="flex flex-wrap gap-2 pt-1" id="category-filters">
+                    <button onclick="setCategory('all')" data-cat="all" class="cat-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-orange-600 text-white border border-orange-500">
+                        Todas las secciones (13)
+                    </button>
+                    <button onclick="setCategory('normativa')" data-cat="normativa" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-orange-500/50">
+                        1. Marco Normativo y Zonas Ex
+                    </button>
+                    <button onclick="setCategory('agentes')" data-cat="agentes" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-orange-500/50">
+                        2. Clases de Fuego y Agentes
+                    </button>
+                    <button onclick="setCategory('ubicacion')" data-cat="ubicacion" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-orange-500/50">
+                        3. Ubicación y Montaje NFPA 10
+                    </button>
+                    <button onclick="setCategory('tactica')" data-cat="tactica" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-orange-500/50">
+                        4. Secuencia Táctica JAAB/PASS
+                    </button>
+                    <button onclick="setCategory('mantenimiento')" data-cat="mantenimiento" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-orange-500/50">
+                        5. Mantenimiento e Hidrostática
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contador de Resultados -->
+            <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                <span id="results-count">Mostrando 13 preguntas del protocolo</span>
+                <span class="hidden sm:inline">Hacé clic en cada pregunta para desplegar detalles y tablas técnicas</span>
+            </div>
+
+            <!-- Contenedor de Preguntas y Respuestas (Acordeones) -->
+            <div id="faq-container" class="space-y-3.5">
+                <!-- Renderizado dinámico mediante JS -->
+            </div>
+
+            <!-- Estado Vacío de Búsqueda -->
+            <div id="empty-state" class="hidden bg-slate-800/50 border border-slate-700 rounded-2xl p-10 text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto text-slate-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-base font-bold text-white">No se encontraron coincidencias</h3>
+                <p class="text-sm text-slate-400 max-w-md mx-auto">No hay preguntas o tablas que coincidan con tu búsqueda actual. Probá con otros términos como "NFPA", "Purple-K", "barrido" o "hidrostática".</p>
+                <button onclick="clearSearch(); setCategory('all');" class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white text-xs font-semibold rounded-lg transition-colors">
+                    Restablecer filtros
+                </button>
+            </div>
+
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- VISTA 2: SIMULADOR / QUIZ DE AUTOEVALUACIÓN PARA OPERADORES           -->
+        <!-- ===================================================================== -->
+        <div id="view-quiz" class="hidden space-y-6">
+            <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-2xl max-w-4xl mx-auto">
+                
+                <!-- Pantalla de Inicio del Simulador -->
+                <div id="quiz-intro" class="text-center space-y-6 py-4">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center mx-auto shadow-lg shadow-orange-500/25">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="space-y-2 max-w-2xl mx-auto">
+                        <span class="text-xs font-mono uppercase tracking-widest text-orange-400 font-semibold">Evaluación de Competencias en Campo</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white">Simulador Táctico de Control de Incendios</h2>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Poné a prueba tus conocimientos operativos sobre normativas NFPA 10 / IEC 60079, selección de agentes extintores en yacimientos, maniobra JAAB/PASS, criterios de aborto y mantenimiento preventivo.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto text-left">
+                        <div class="bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-xl">
+                            <p class="text-xs text-slate-400 font-mono">CANTIDAD</p>
+                            <p class="text-base font-bold text-white mt-0.5">10 Preguntas</p>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-xl">
+                            <p class="text-xs text-slate-400 font-mono">APROBACIÓN</p>
+                            <p class="text-base font-bold text-emerald-400 mt-0.5">80% (8/10)</p>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-700/80 p-3.5 rounded-xl">
+                            <p class="text-xs text-slate-400 font-mono">MODALIDAD</p>
+                            <p class="text-base font-bold text-orange-400 mt-0.5">Feedback Inmediato</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="startQuiz()" class="px-8 py-3.5 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-bold rounded-xl shadow-lg shadow-orange-600/25 transition-all transform hover:-translate-y-0.5 text-sm sm:text-base">
+                            Comenzar Evaluación Operativa
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla Activa de Pregunta -->
+                <div id="quiz-active" class="hidden space-y-6">
+                    <!-- Barra de Progreso y Encabezado -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs font-mono">
+                            <span class="text-orange-400 font-bold" id="quiz-progress-text">PREGUNTA 1 DE 10</span>
+                            <span class="text-slate-400" id="quiz-score-live">Puntaje: 0</span>
+                        </div>
+                        <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-700">
+                            <div id="quiz-progress-bar" class="bg-gradient-to-r from-orange-500 to-red-500 h-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Categoría y Enunciado -->
+                    <div class="space-y-3">
+                        <span id="quiz-category-badge" class="inline-block text-[11px] font-mono uppercase px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-700">
+                            Categoría
+                        </span>
+                        <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold text-white leading-snug">
+                            Enunciado de la pregunta...
+                        </h3>
+                    </div>
+
+                    <!-- Opciones de Respuesta -->
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- Opciones generadas dinámicamente -->
+                    </div>
+
+                    <!-- Caja de Retroalimentación Técnica -->
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl border text-sm leading-relaxed">
+                        <!-- Feedback dinámico -->
+                    </div>
+
+                    <!-- Botón Siguiente -->
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-semibold rounded-xl transition-colors flex items-center gap-2 text-sm">
+                            <span>Siguiente Pregunta</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pantalla de Resultados Finales -->
+                <div id="quiz-results" class="hidden text-center space-y-6 py-4">
+                    <div id="result-icon-container" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto border-4">
+                        <!-- Icono dinámico -->
+                    </div>
+
+                    <div class="space-y-2">
+                        <span id="result-badge" class="text-xs font-mono uppercase px-3 py-1 rounded-full font-bold">RESULTADO</span>
+                        <h2 id="result-title" class="text-2xl sm:text-3xl font-bold text-white">Puntaje Final</h2>
+                        <p id="result-score-display" class="text-4xl sm:text-5xl font-extrabold font-mono text-orange-400 py-2">8 / 10</p>
+                        <p id="result-message" class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto">
+                            Mensaje de evaluación...
+                        </p>
+                    </div>
+
+                    <!-- Resumen de Respuestas -->
+                    <div id="quiz-review-list" class="text-left space-y-3 max-h-80 overflow-y-auto pr-2 border-t border-b border-slate-700/80 py-4">
+                        <!-- Revisión detallada -->
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                        <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3 bg-orange-600 hover:bg-orange-500 text-white font-bold rounded-xl transition-colors text-sm">
+                            Reintentar Simulador
+                        </button>
+                        <button onclick="switchView('guide')" class="w-full sm:w-auto px-6 py-3 bg-slate-900 hover:bg-slate-700 text-slate-200 font-semibold rounded-xl border border-slate-700 transition-colors text-sm">
+                            Volver a la Guía del Protocolo
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-slate-950 border-t border-slate-800/90 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                    <span class="font-semibold text-slate-300">Protocolo Operativo, Marco Normativo y Gestión Táctica de Principios de Incendio en Yacimientos Oil &amp; Gas</span>
+                </div>
+                <div class="text-center md:text-right font-mono text-[11px]">
+                    Referencias: NFPA 10 • NFPA 30 • API RP 14G/54/74 • IEC 60079-10-1 • Ley 19.587 / Dec. 351/79 • NAG-125 • IAPG
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica de Datos e Interactividad -->
+    <script>
+        // =========================================================================
+        // BASE DE CONOCIMIENTO: EXTRAÍDA FIELMENTE DEL DOCUMENTO TÉCNICO
+        // =========================================================================
+        const faqData = [
+            // SECCIÓN 1: MARCO NORMATIVO Y ZONAS EX
+            {
+                id: 1,
+                category: 'normativa',
+                categoryLabel: '1. Marco Normativo y Zonas Ex',
+                question: '¿Qué es un principio de incendio en yacimientos y cuáles son los riesgos si falla la respuesta inicial?',
+                answer: `
+                    <p class="mb-3">En la industria de exploración y producción de hidrocarburos (<strong>Upstream</strong>), la presencia constante de fluidos inflamables a alta presión, gases combustibles y atmósferas explosivas exige una respuesta inmediata.</p>
+                    <div class="bg-slate-900/90 border-l-4 border-orange-500 p-3.5 rounded-r-xl mb-3">
+                        <p class="text-slate-200"><strong class="text-orange-400">Definición Operativa:</strong> Un <strong>principio de incendio</strong> es la etapa incipiente de un fuego, susceptible de ser controlada rápidamente mediante equipos portátiles de primera intervención por el personal capacitado presente en la locación.</p>
+                    </div>
+                    <p class="text-slate-300">Cuando la respuesta en esta fase falla o se retrasa, las consecuencias pueden escalar rápidamente hacia <strong>incendios tridimensionales (3D fires)</strong>, explosiones por expansión de vapor de líquidos en ebullición (<strong>BLEVE</strong>) o la destrucción catastrófica de activos.</p>
+                `,
+                openByDefault: true
+            },
+            {
+                id: 2,
+                category: 'normativa',
+                categoryLabel: '1. Marco Normativo y Zonas Ex',
+                question: '¿Qué normas internacionales y locales rigen la protección contra incendios en instalaciones de superficie?',
+                answer: `
+                    <p class="mb-3">La prevención y extinción en yacimientos terrestres (<em>onshore</em>) y marinos (<em>offshore</em>) converge estándares internacionales con leyes locales obligatorias:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3.5 space-y-2">
+                            <h4 class="text-xs font-mono uppercase tracking-wider text-orange-400 font-bold">Estándares Internacionales</h4>
+                            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm list-disc list-inside">
+                                <li><strong>NFPA 10:</strong> Selección, ubicación, inspección, mantenimiento y prueba hidrostática de extintores portátiles y sobre ruedas.</li>
+                                <li><strong>NFPA 30:</strong> Almacenamiento, procesamiento y manipulación de líquidos inflamables y combustibles en tanques, baterías y plantas.</li>
+                                <li><strong>NFPA 11 y NFPA 15:</strong> Sistemas fijos de agua-espuma de baja/media expansión y agua pulverizada en almacenamiento y colectores (<em>manifolds</em>).</li>
+                                <li><strong>API RP 14G:</strong> Detección de gas/llama y extintores en plataformas e instalaciones de producción.</li>
+                                <li><strong>API RP 54 y API RP 74:</strong> Seguridad ocupacional y ambiental en perforación, terminación (<em>workover</em>) y producción en tierra.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-900/80 border border-slate-700/80 rounded-xl p-3.5 space-y-2">
+                            <h4 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Marco Legal y Técnico Local (Argentina)</h4>
+                            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm list-disc list-inside">
+                                <li><strong>Ley 19.587 / Decreto 351/79 y Res. SRT 295/2003:</strong> Estructura legal obligatoria que fija las condiciones de protección contra incendios en instalaciones industriales.</li>
+                                <li><strong>Norma NAG-125 (ENARGAS):</strong> Pautas técnicas de seguridad, separación entre equipos y sistemas contra incendio en plantas de tratamiento y compresión de gas natural.</li>
+                                <li><strong>Guías Técnicas del IAPG:</strong> Recomendaciones del Instituto Argentino del Petróleo y del Gas para gestión de riesgos, integridad y respuesta ante emergencias.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                openByDefault: false
+            },
+            {
+                id: 3,
+                category: 'normativa',
+                categoryLabel: '1. Marco Normativo y Zonas Ex',
+                question: '¿Cómo impacta la clasificación de Áreas Explosivas (IEC 60079-10-1 / ATEX / NFPA 497) en la ubicación de extintores?',
+                answer: `
+                    <p class="mb-3">Toda área operativa con presencia eventual o permanente de gases, vapores o líquidos inflamables debe contar con un estudio de clasificación de zonas (<strong>IEC 60079-10-1</strong> o <strong>NFPA 497</strong>), el cual condiciona la ubicación física y características constructivas de los equipos:</p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-700">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-950 text-slate-300 border-b border-slate-700 font-mono text-xs">
+                                    <th class="p-3">Clasificación Zona Ex</th>
+                                    <th class="p-3">Presencia de Atmósfera Explosiva</th>
+                                    <th class="p-3">Criterio de Selección e Instalación de Extintores</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 bg-slate-900/60">
+                                <tr>
+                                    <td class="p-3 font-bold text-red-400 whitespace-nowrap">Zona 0</td>
+                                    <td class="p-3 text-slate-300">Continua, por largos períodos o con alta frecuencia (<strong>&gt; 1.000 h/año</strong>).</td>
+                                    <td class="p-3 text-slate-200"><strong>Prohibida</strong> la instalación fija de extintores en su interior. Se ubican en el perímetro externo sobre la vía de acceso.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-orange-400 whitespace-nowrap">Zona 1</td>
+                                    <td class="p-3 text-slate-300">Probable durante el funcionamiento normal de la planta.</td>
+                                    <td class="p-3 text-slate-200">Extintores de alta resistencia anticorrosiva en <strong>gabinetes ignífugos/antiestáticos</strong>. Todo accesorio eléctrico cercano debe tener certificación <strong>Ex (ATEX/IECEx)</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-amber-400 whitespace-nowrap">Zona 2</td>
+                                    <td class="p-3 text-slate-300">Poco probable en funcionamiento normal y, de ocurrir, de corta duración.</td>
+                                    <td class="p-3 text-slate-200">Ubicación estratégica en <strong>vías de evacuación y accesos principales</strong>, con protección intemperie estandarizada.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `,
+                openByDefault: false
+            },
+
+            // SECCIÓN 2: CLASES DE FUEGO Y AGENTES EXTINTORES
+            {
+                id: 4,
+                category: 'agentes',
+                categoryLabel: '2. Clases de Fuego y Agentes',
+                question: '¿Cuáles son las cuatro clases de fuego presentes en instalaciones de Upstream?',
+                answer: `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3.5">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-mono font-bold flex items-center justify-center text-sm">A</span>
+                                <h4 class="font-bold text-white">Clase A (Sólidos Orgánicos)</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300">Madera, papel, textiles, trapos impregnados sin solvente y caucho presentes en talleres, almacenes y campamentos.</p>
+                        </div>
+                        <div class="bg-slate-900/80 border border-orange-500/40 rounded-xl p-3.5">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-red-500/20 text-red-400 border border-red-500/40 font-mono font-bold flex items-center justify-center text-sm">B</span>
+                                <h4 class="font-bold text-white">Clase B (Líquidos y Gases Inflamables)</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300">Petróleo crudo, diésel, gasolina, condensados, solventes y gases (metano, propano, butano, H₂S). <strong>Mayor peligro</strong> en cabezales de pozo, colectores, separadores y tanques.</p>
+                        </div>
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3.5">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-500/40 font-mono font-bold flex items-center justify-center text-sm">C</span>
+                                <h4 class="font-bold text-white">Clase C (Equipos Eléctricos Energizados)</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300">Tableros de control, motores eléctricos de AIB, generadores, salas de control y Centros de Control de Motores (CCM).</p>
+                        </div>
+                        <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3.5">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40 font-mono font-bold flex items-center justify-center text-sm">D</span>
+                                <h4 class="font-bold text-white">Clase D (Metales Combustibles)</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300">Magnesio, titanio o potasio que pueden encontrarse en componentes especiales de herramientas de perforación.</p>
+                        </div>
+                    </div>
+                `,
+                openByDefault: false
+            },
+            {
+                id: 5,
+                category: 'agentes',
+                categoryLabel: '2. Clases de Fuego y Agentes',
+                question: '¿Qué agentes extintores se recomiendan según el riesgo y cuál es su mecanismo de extinción?',
+                answer: `
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+                        <li class="bg-slate-900/80 border border-orange-500/30 p-3 rounded-xl">
+                            <strong class="text-orange-400">Polvo Químico Seco a Base de Bicarbonato de Potasio (Purple-K):</strong> Es el agente preferido en la industria petrolera para fuegos <strong>Clase B y C</strong>. Supera ampliamente al bicarbonato de sodio y al fosfato monoamónico en derrames de crudo y fugas de gas a presión, actuando por <strong>inhibición química de la reacción en cadena y sofocación</strong>.
+                        </li>
+                        <li class="bg-slate-900/80 border border-slate-700 p-3 rounded-xl">
+                            <strong class="text-white">Polvo Químico Seco Multipropósito ABC (Fosfato Monoamónico):</strong> Utilizado predominantemente en áreas administrativas, talleres mecánicos y depósitos generales para sofocar materiales sólidos y derrames menores de combustibles.
+                        </li>
+                        <li class="bg-slate-900/80 border border-slate-700 p-3 rounded-xl">
+                            <strong class="text-sky-400">Dióxido de Carbono (CO₂):</strong> Agente limpio que extingue por <strong>sofocación y enfriamiento</strong>. Se aplica en salas eléctricas, centros de cómputo y tableros donde los residuos en polvo inhabilitarían equipamiento electrónico sensible.
+                        </li>
+                        <li class="bg-slate-900/80 border border-slate-700 p-3 rounded-xl">
+                            <strong class="text-emerald-400">Espumas Mecánicas (AFFF / FFFP):</strong> Empleadas en unidades portátiles de gran capacidad o carros sobre ruedas para sofocar incendios en charcos de hidrocarburos dentro de recintos de retención de tanques.
+                        </li>
+                    </ul>
+                `,
+                openByDefault: false
+            },
+            {
+                id: 6,
+                category: 'agentes',
+                categoryLabel: '2. Clases de Fuego y Agentes',
+                question: '¿Por qué se exigen extintores operados por cartucho externo frente a los de presión contenida en áreas de proceso?',
+                answer: `
+                    <p class="mb-3">Ante amplitudes térmicas extremas, polvo abrasivo y vibraciones continuas (compresores y bombas de inyección), las operadoras exigen extintores de <strong>cartucho externo</strong> (ej. línea <em>Ansul Red Line</em>) en pozos y áreas de proceso:</p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-700">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-950 text-slate-300 border-b border-slate-700 font-mono text-xs">
+                                    <th class="p-3">Característica Técnica</th>
+                                    <th class="p-3">Presión Contenida (Stored Pressure)</th>
+                                    <th class="p-3 text-orange-400">Operado por Cartucho (Cartridge-Operated)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 bg-slate-900/60">
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Estado del Cilindro en Reposo</td>
+                                    <td class="p-3 text-slate-300">Presurizado de forma continua con nitrógeno seco junto con el agente.</td>
+                                    <td class="p-3 text-slate-200"><strong>A presión atmosférica.</strong> El agente reposa sin compactación ni presión activa.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Mecanismo de Impulsión</td>
+                                    <td class="p-3 text-slate-300">Apertura de válvula directa por palanca al apretar el gatillo.</td>
+                                    <td class="p-3 text-slate-200">Percusión manual de un <strong>cartucho externo de N₂ o CO₂</strong> que fluidifica e impulsa el agente.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Resistencia a la Vibración</td>
+                                    <td class="p-3 text-slate-300">Susceptible a microfugas en la junta del manómetro o asiento de válvula.</td>
+                                    <td class="p-3 text-slate-200"><strong>Alta inmunidad a pérdidas de gas;</strong> cilindros de acero al carbono pesados y estables.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Mantenimiento en Campo</td>
+                                    <td class="p-3 text-slate-300">Requiere taller especializado, fuente de N₂ comprimido y balanza.</td>
+                                    <td class="p-3 text-slate-200"><strong>Recarga inmediata en el lugar</strong> con kits de polvo y cartuchos de repuesto.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Rendimiento de Descarga</td>
+                                    <td class="p-3 text-slate-300">Flujo uniforme pero decreciente a medida que cae la presión interna.</td>
+                                    <td class="p-3 text-slate-200"><strong>Flujo de masa alto a alta presión,</strong> proyecta a mayor distancia en vientos intensos.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Aplicación Típica</td>
+                                    <td class="p-3 text-slate-300">Oficinas, laboratorios, vehículos de transporte de personal.</td>
+                                    <td class="p-3 text-orange-300 font-medium">Baterías, pozos de producción, manifolds, cargaderos de camiones cisterna, plantas de gas.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `,
+                openByDefault: false
+            },
+
+            // SECCIÓN 3: UBICACIÓN Y MONTAJE NFPA 10
+            {
+                id: 7,
+                category: 'ubicacion',
+                categoryLabel: '3. Ubicación y Montaje NFPA 10',
+                question: '¿Cuáles son las distancias máximas de recorrido caminable establecidas por la norma NFPA 10?',
+                answer: `
+                    <p class="mb-3">Las instalaciones petroleras de proceso se catalogan como <strong>Riesgo Alto o Extra (Extra Hazard)</strong>. La distancia se mide a lo largo de las <strong>rutas caminables reales</strong> (salvando obstáculos y cañerías), nunca en línea recta sobre plano:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4">
+                            <span class="text-xs font-mono text-emerald-400 font-bold">FUEGOS CLASE A</span>
+                            <p class="text-2xl font-bold font-mono text-white my-1">22,9 m <span class="text-sm font-normal text-slate-400">(75 pies)</span></p>
+                            <p class="text-xs text-slate-300">Distancia máxima caminable desde cualquier punto hasta el extintor.</p>
+                        </div>
+                        <div class="bg-slate-900/90 border border-orange-500/40 rounded-xl p-4">
+                            <span class="text-xs font-mono text-orange-400 font-bold">CLASE B (DERRAME SOMERO)</span>
+                            <p class="text-2xl font-bold font-mono text-white my-1">9,14 – 15,25 m <span class="text-sm font-normal text-slate-400">(30–50 pies)</span></p>
+                            <p class="text-xs text-slate-300">Para profundidad no apreciable (&le; 0,63 cm o 1/4"), según el <em>rating</em> de extinción (10-B a 80-B+).</p>
+                        </div>
+                        <div class="bg-slate-900/90 border border-red-500/40 rounded-xl p-4">
+                            <span class="text-xs font-mono text-red-400 font-bold">CLASE B (CON PROFUNDIDAD)</span>
+                            <p class="text-2xl font-bold font-mono text-white my-1">9,14 m <span class="text-sm font-normal text-slate-400">(30 pies)</span></p>
+                            <p class="text-xs text-slate-300">En superficie con profundidad apreciable (piletas de prueba o tanques abiertos), medido desde el borde del riesgo.</p>
+                        </div>
+                    </div>
+                `,
+                openByDefault: false
+            },
+            {
+                id: 8,
+                category: 'ubicacion',
+                categoryLabel: '3. Ubicación y Montaje NFPA 10',
+                question: '¿Qué parámetros geométricos de montaje, señalización e intemperie exige la NFPA 10?',
+                answer: `
+                    <div class="overflow-x-auto rounded-xl border border-slate-700">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-950 text-slate-300 border-b border-slate-700 font-mono text-xs">
+                                    <th class="p-3">Parámetro Geométrico</th>
+                                    <th class="p-3">Requisito Normativo (NFPA 10)</th>
+                                    <th class="p-3">Fundamento Técnico</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 bg-slate-900/60">
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Altura Superior (Equipos Livianos)</td>
+                                    <td class="p-3 font-mono text-orange-400 font-bold">Máximo 1,52 metros desde el suelo</td>
+                                    <td class="p-3 text-slate-300">Ergonomía de descolgado seguro para operadores de estatura promedio.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Altura Superior (Equipos Pesados)</td>
+                                    <td class="p-3 font-mono text-orange-400 font-bold">Máximo 1,07 metros desde el suelo</td>
+                                    <td class="p-3 text-slate-300">Prevención de lesiones lumbares durante la maniobra de retiro.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Despeje Inferior al Suelo</td>
+                                    <td class="p-3 font-mono text-emerald-400 font-bold">Mínimo 10 cm (4 pulgadas) libre</td>
+                                    <td class="p-3 text-slate-300">Evita la acumulación de humedad, corrosión de la base y daños por escombros.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Señales ("Chapa Baliza")</td>
+                                    <td class="p-3 font-mono text-amber-400 font-bold">Entre 1,20 m y 1,50 m (visible a &ge; 5 m)</td>
+                                    <td class="p-3 text-slate-300">Permite ubicar rápidamente el puesto de extintor sobre estructuras de planta.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Aprovisionamiento e Intemperie</td>
+                                    <td class="p-3 text-slate-200 font-medium">Gabinetes cerrados no bloqueados con visión transparente y ventilación</td>
+                                    <td class="p-3 text-slate-300">Protección contra radiación UV, acumulación de nieve, arena o corrosión salina.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `,
+                openByDefault: false
+            },
+
+            // SECCIÓN 4: SECUENCIA TÁCTICA JAAB/PASS
+            {
+                id: 9,
+                category: 'tactica',
+                categoryLabel: '4. Secuencia Táctica JAAB/PASS',
+                question: '¿Cuál es el protocolo obligatorio de detección, alerta y aislamiento preventivo (ESD) antes de acercarse al fuego?',
+                answer: `
+                    <ol class="space-y-3 text-xs sm:text-sm text-slate-300">
+                        <li class="flex gap-3 bg-slate-900/80 border border-slate-700 p-3.5 rounded-xl">
+                            <span class="w-6 h-6 rounded-full bg-red-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">1</span>
+                            <div>
+                                <strong class="text-white block">Detección y Alerta Inmediata:</strong>
+                                Al detectar fuego incipiente o humo, radiar la emergencia al centro de control o activar el pulsador de alarma manual antes de iniciar cualquier maniobra individual.
+                            </div>
+                        </li>
+                        <li class="flex gap-3 bg-slate-900/80 border border-orange-500/40 p-3.5 rounded-xl">
+                            <span class="w-6 h-6 rounded-full bg-orange-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">2</span>
+                            <div>
+                                <strong class="text-orange-400 block">Paro de Emergencia de la Unidad (ESD) y Aislamiento:</strong>
+                                Si el fuego ocurre en un equipo en marcha (bomba de transferencia o compresor de gas), ejecutar el <strong>Paro de Emergencia (ESD)</strong> y aislar válvulas de entrada y salida. Intentar combatir un fuego sin cortar la alimentación de fluidos a presión expone inútilmente al operador y suele ser ineficaz.
+                            </div>
+                        </li>
+                        <li class="flex gap-3 bg-slate-900/80 border border-slate-700 p-3.5 rounded-xl">
+                            <span class="w-6 h-6 rounded-full bg-amber-600 text-white font-bold flex items-center justify-center shrink-0 text-xs">3</span>
+                            <div>
+                                <strong class="text-white block">Evaluación del Viento y Vía de Escape:</strong>
+                                Atacar siempre <strong>a favor del viento</strong> (con el viento soplando desde la espalda del operador hacia las llamas) y asegurar en todo momento una ruta de evacuación libre a sus espaldas, verificando que no existan derrames secundarios que puedan envolverlo.
+                            </div>
+                        </li>
+                    </ol>
+                `,
+                openByDefault: false
+            },
+            {
+                id: 10,
+                category: 'tactica',
+                categoryLabel: '4. Secuencia Táctica JAAB/PASS',
+                question: '¿En qué consiste la técnica estandarizada JAAB / PASS y cómo se aplica según el tipo de fuego?',
+                answer: `
+                    <p class="mb-3">Transportado el extintor hasta una distancia segura de ataque de <strong>1 a 3 metros</strong> del foco, se ejecuta la secuencia <strong>JAAB / PASS</strong>:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-4">
+                        <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                            <span class="text-xs font-mono font-bold text-orange-400">1. JALA (Pull)</span>
+                            <p class="text-xs text-slate-300 mt-1">Retirar el seguro o pasador rompiendo el precinto plástico.</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                            <span class="text-xs font-mono font-bold text-orange-400">2. ACTIVA (Pressurize)</span>
+                            <p class="text-xs text-slate-300 mt-1">En equipos de cartucho, percutir la palanca del botellín para presurizar.</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                            <span class="text-xs font-mono font-bold text-orange-400">3. APUNTA (Aim)</span>
+                            <p class="text-xs text-slate-300 mt-1">Dirigir la boquilla hacia la <strong>BASE</strong> de las llamas, no al fuego flotante.</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                            <span class="text-xs font-mono font-bold text-orange-400">4. APRIETA (Squeeze)</span>
+                            <p class="text-xs text-slate-300 mt-1">Oprimir la palanca o pistola de descarga de forma firme y constante.</p>
+                        </div>
+                        <div class="bg-slate-900 border border-slate-700 p-3 rounded-xl">
+                            <span class="text-xs font-mono font-bold text-orange-400">5. BARRE (Sweep)</span>
+                            <p class="text-xs text-slate-300 mt-1">Mover la boquilla de lado a lado en abanico horizontal sobre la base.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs sm:text-sm text-slate-300">
+                        <p><strong class="text-amber-400">• Derrame Clase B en plano horizontal:</strong> Comenzar el barrido en el <strong>borde cercano</strong> de la mancha de combustible y empujar las llamas progresivamente hacia el fondo.</p>
+                        <p><strong class="text-red-400">• Fuegos tridimensionales (fugas descendentes en bridas/válvulas):</strong> Extinguir primero la <strong>parte inferior</strong> (charco en el suelo) y luego cortar la llama vertical superior.</p>
+                    </div>
+                `,
+                openByDefault: false
+            },
+            {
+                id: 11,
+                category: 'tactica',
+                categoryLabel: '4. Secuencia Táctica JAAB/PASS',
+                question: '¿Cuándo se debe abortar la extinción manual y cómo debe realizarse la retirada táctica?',
+                answer: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-red-950/30 border border-red-500/40 rounded-xl p-4">
+                            <h4 class="font-bold text-red-400 text-sm mb-1.5">Criterio de Aborto (15 a 30 segundos)</h4>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                Si el principio de incendio no se sofoca tras consumir el primer extintor en un período de <strong>15 a 30 segundos</strong>, el intento manual <strong>debe ser abortado de inmediato</strong>. Evacuar la zona, aislar el sector si es factible y dejar el control a brigadas equipadas con líneas de mangueras y Equipos de Respiración Autónoma (<strong>ERA</strong>).
+                            </p>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4">
+                            <h4 class="font-bold text-amber-400 text-sm mb-1.5">Repliegue Táctico y Reignición</h4>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Una vez sofocadas las llamas, <strong>nunca dar la espalda</strong> al área afectada. Las superficies metálicas calientes pueden provocar reignición instantánea de vapores de hidrocarburo. Replegarse caminando lentamente <strong>hacia atrás</strong>, manteniendo la vista fija en el siniestro y la manguera lista.
+                            </p>
+                        </div>
+                    </div>
+                `,
+                openByDefault: false
+            },
+
+            // SECCIÓN 5: MANTENIMIENTO Y PRUEBA HIDROSTÁTICA
+            {
+                id: 12,
+                category: 'mantenimiento',
+                categoryLabel: '5. Mantenimiento e Hidrostática',
+                question: '¿Cuáles son los tres niveles del programa de inspección, mantenimiento y prueba hidrostática?',
+                answer: `
+                    <div class="overflow-x-auto rounded-xl border border-slate-700">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-950 text-slate-300 border-b border-slate-700 font-mono text-xs">
+                                    <th class="p-3">Nivel de Control</th>
+                                    <th class="p-3">Frecuencia Requerida</th>
+                                    <th class="p-3">Alcance de la Tarea Técnica</th>
+                                    <th class="p-3">Responsable</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 bg-slate-900/60">
+                                <tr>
+                                    <td class="p-3 font-bold text-white">Inspección Visual</td>
+                                    <td class="p-3 font-mono text-emerald-400 font-bold whitespace-nowrap">Cada 30 días (Mensual)</td>
+                                    <td class="p-3 text-slate-300">Verificación de ubicación asignada, visibilidad de señalización (chapa baliza), integridad de sellos/precintos, presión en manómetro, ausencia de obstrucciones/corrosión y registro.</td>
+                                    <td class="p-3 text-slate-200">Personal operativo de yacimiento / Inspectores de EHS.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">Mantenimiento Técnico</td>
+                                    <td class="p-3 font-mono text-amber-400 font-bold whitespace-nowrap">Cada 12 meses (Anual)</td>
+                                    <td class="p-3 text-slate-300">Desarme y limpieza, examen de componentes mecánicos, verificación de fluidez del agente extintor, control de pesaje del cartucho expulsor de N₂, limpieza de boquilla y cambio de empaques/juntas.</td>
+                                    <td class="p-3 text-slate-200">Empresa técnica especializada y habilitada.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-white">Prueba Hidrostática</td>
+                                    <td class="p-3 font-mono text-orange-400 font-bold whitespace-nowrap">Cada 5 o 12 años</td>
+                                    <td class="p-3 text-slate-300">Ensayos de presión hidráulica del recipiente metálico para comprobar su resistencia estructural contra deformaciones o fallas por fatiga y recertificación.</td>
+                                    <td class="p-3 text-slate-200">Taller de recarga y mantenimiento certificado.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `,
+                openByDefault: false
+            },
+            {
+                id: 13,
+                category: 'mantenimiento',
+                categoryLabel: '5. Mantenimiento e Hidrostática',
+                question: '¿Cada cuántos años se realiza la prueba hidrostática según el agente y cuándo corresponde un ensayo extraordinario?',
+                answer: `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                        <div class="bg-slate-900/90 border border-sky-500/40 rounded-xl p-4">
+                            <span class="text-xs font-mono text-sky-400 font-bold">INTERVALO DE 5 AÑOS</span>
+                            <p class="text-xl font-bold text-white mt-1">Cilindros de CO₂, Agua y Espuma Mecánica</p>
+                            <p class="text-xs text-slate-300 mt-1">Exigido cada 5 años debido a las altas presiones de trabajo (CO₂) o susceptibilidad a corrosión interna (agua/espuma).</p>
+                        </div>
+                        <div class="bg-slate-900/90 border border-orange-500/40 rounded-xl p-4">
+                            <span class="text-xs font-mono text-orange-400 font-bold">INTERVALO DE 12 AÑOS</span>
+                            <p class="text-xl font-bold text-white mt-1">Polvo Químico Seco (PQS) y Agentes Limpios</p>
+                            <p class="text-xs text-slate-300 mt-1">Aplica tanto para extintores de presión contenida como para los accionados por cartucho externo.</p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-950/30 border border-amber-500/40 rounded-xl p-3.5 text-xs sm:text-sm text-amber-100">
+                        <strong>Criterio de Prueba Extraordinaria o Baja Definitiva:</strong> Cualquier extintor que muestre evidencia de <strong>corrosión profunda, picaduras por ambientes salinos/ácidos, abolladuras mecánicas</strong> o que haya sido expuesto al <strong>calor directo de un incendio</strong> debe someterse a una prueba hidrostática extraordinaria o ser retirado definitivamente de servicio.
+                    </div>
+                `,
+                openByDefault: false
+            }
+        ];
+
+        // =========================================================================
+        // BANCO DE PREGUNTAS DEL SIMULADOR / QUIZ DE AUTOEVALUACIÓN
+        // =========================================================================
+        const quizQuestions = [
+            {
+                category: 'Clasificación Zonas Ex (IEC 60079-10-1)',
+                question: 'En un área clasificada como Zona 0 (atmósfera explosiva continua o > 1.000 h/año), ¿cuál es el criterio normativo para instalar extintores portátiles?',
+                options: [
+                    'Se instalan dentro de gabinetes plásticos convencionales junto al cabezal.',
+                    'Está prohibida la instalación fija en su interior; se ubican en el perímetro externo sobre la vía de acceso.',
+                    'Deben colocarse a menos de 1 metro del punto de emisión con cartucho de CO₂.',
+                    'Solo se permiten extintores de presión contenida con manómetro digital.'
+                ],
+                correct: 1,
+                explanation: 'En Zona 0 está prohibida la instalación fija de extintores en su interior; los equipos deben ubicarse en el perímetro externo sobre la vía de acceso.'
+            },
+            {
+                category: 'Agentes Extintores en Upstream',
+                question: '¿Cuál es el agente extintor preferido en la industria petrolera para fuegos Clase B y C (derrames de crudo y fugas de gas a presión)?',
+                options: [
+                    'Agua pulverizada a baja presión.',
+                    'Polvo químico seco a base de bicarbonato de potasio (Purple-K).',
+                    'Polvo multipropósito de fosfato monoamónico al 40%.',
+                    'Espuma proteínica estándar.'
+                ],
+                correct: 1,
+                explanation: 'El Polvo Químico Seco a base de bicarbonato de potasio (Purple-K) ofrece una eficacia significativamente superior en derrames de crudo y fugas de gas a presión, actuando por inhibición química y sofocación.'
+            },
+            {
+                category: 'Tecnología de Equipos',
+                question: '¿Por qué se especifican extintores operados por cartucho externo (tipo Ansul Red Line) en baterías, pozos y compresores?',
+                options: [
+                    'Porque son más livianos que los de CO₂ para uso en oficinas.',
+                    'Porque en reposo están a presión atmosférica, son inmunes a microfugas por vibración y permiten recarga inmediata en campo.',
+                    'Porque no requieren inspección mensual ni mantenimiento anual.',
+                    'Porque descargan a muy baja presión evitando dispersar el polvo.'
+                ],
+                correct: 1,
+                explanation: 'Los extintores de cartucho externo permanecen a presión atmosférica en reposo, resisten vibraciones severas sin microfugas y permiten recarga inmediata en el sitio con kits de polvo y cartuchos.'
+            },
+            {
+                category: 'Distancias NFPA 10',
+                question: 'En instalaciones de proceso Clase B con derrames de profundidad no apreciable (≤ 0,63 cm), ¿cuál es el rango de distancia máxima de recorrido caminable según NFPA 10?',
+                options: [
+                    'Entre 9,14 metros (30 pies) y 15,25 metros (50 pies), según el rating del equipo.',
+                    'Exactamente 22,9 metros (75 pies) medidos en línea recta sobre plano.',
+                    'Entre 25 metros y 35 metros desde el cerco perimetral.',
+                    'Máximo 3 metros desde cada válvula.'
+                ],
+                correct: 0,
+                explanation: 'Para fuegos Clase B someros (≤ 0,63 cm), la distancia caminable real varía entre 9,14 m (30 pies) y 15,25 m (50 pies) según el rating (10-B a 80-B+). En profundidad apreciable es máximo 9,14 m.'
+            },
+            {
+                category: 'Montaje NFPA 10',
+                question: '¿Cuál es el despeje inferior mínimo al suelo y la altura superior máxima para un extintor pesado según NFPA 10?',
+                options: [
+                    'Despeje de 5 cm y altura máxima de 1,80 m.',
+                    'Despeje mínimo de 10 cm (4 pulgadas) y altura superior máxima de 1,07 metros.',
+                    'Apoyado directamente en el suelo y altura de 1,52 metros.',
+                    'Despeje de 30 cm y chapa baliza a 3 metros.'
+                ],
+                correct: 1,
+                explanation: 'El despeje inferior mínimo al suelo es de 10 cm (4 pulgadas) para evitar humedad y corrosión, y la altura superior máxima para equipos pesados es de 1,07 metros para prevenir lesiones lumbares.'
+            },
+            {
+                category: 'Protocolo de Emergencia',
+                question: 'Al detectar un principio de incendio en una bomba de transferencia o compresor de gas en marcha, ¿qué acción debe ejecutarse ANTES de aproximarse con un extintor?',
+                options: [
+                    'Percutir el extintor a 15 metros de distancia para probar el chorro.',
+                    'Dar alerta y ejecutar el Paro de Emergencia de la Unidad (ESD) aislando las válvulas de entrada y salida.',
+                    'Abrir las válvulas de alivio hacia la atmósfera.',
+                    'Atacar en contra del viento para enfriar el humo.'
+                ],
+                correct: 1,
+                explanation: 'Primero se comunica la emergencia y se ejecuta el Paro de Emergencia (ESD) aislando válvulas para eliminar la presurización de combustible; sin aislar la fuente, la extinción portátil suele ser ineficaz.'
+            },
+            {
+                category: 'Técnica Táctica JAAB/PASS',
+                question: '¿A qué distancia segura se inicia el ataque con extintor portátil y hacia dónde debe apuntarse la boquilla?',
+                options: [
+                    'A 10 metros de distancia apuntando a la parte más alta de la llama.',
+                    'De 1 a 3 metros del foco, a favor del viento, apuntando a la BASE de las llamas.',
+                    'A menos de 0,5 metros en contra del viento.',
+                    'De 5 a 8 metros apuntando directamente al humo denso.'
+                ],
+                correct: 1,
+                explanation: 'El ataque se realiza a una distancia segura de 1 a 3 metros, siempre a favor del viento (viento en la espalda) y dirigiendo la boquilla hacia la BASE de las llamas con movimiento de barrido horizontal.'
+            },
+            {
+                category: 'Fuegos Tridimensionales',
+                question: 'En un fuego tridimensional (fuga descendente de hidrocarburo en una brida o válvula), ¿cuál es la secuencia correcta de barrido?',
+                options: [
+                    'Apagar primero la válvula superior y dejar que el charco inferior se consuma solo.',
+                    'Extinguir primero la parte inferior (derrame en el suelo) y luego cortar la llama vertical superior.',
+                    'Aplicar CO₂ únicamente en la brida superior.',
+                    'Dirigir el chorro de arriba hacia abajo en círculo.'
+                ],
+                correct: 1,
+                explanation: 'En fuegos tridimensionales se debe extinguir primero la parte inferior y luego cortar la llama vertical superior para evitar que el charco encendido vuelva a inflamar el chorro descendente.'
+            },
+            {
+                category: 'Criterio de Aborto y Repliegue',
+                question: '¿Cuánto tiempo máximo debe invertirse con el primer extintor antes de abortar la extinción manual si el fuego no se sofoca?',
+                options: [
+                    'Entre 2 y 3 minutos buscando otros extintores cercanos.',
+                    'Entre 15 y 30 segundos; si no se controla, abortar, evacuar y dejar actuar a la brigada con ERA.',
+                    'Hasta que se consuma la totalidad del tanque de proceso.',
+                    'Exactamente 90 segundos.'
+                ],
+                correct: 1,
+                explanation: 'Si tras consumir el primer extintor en un período de 15 a 30 segundos el fuego no se sofoca, se debe abortar inmediatamente, evacuar y dejar el control a brigadas con líneas de mangueras y ERA.'
+            },
+            {
+                category: 'Prueba Hidrostática',
+                question: '¿Cada cuántos años debe realizarse la prueba hidrostática en extintores de Polvo Químico Seco (PQS) y en cilindros de CO₂?',
+                options: [
+                    'Cada 1 año para ambos tipos.',
+                    'Cada 12 años para Polvo Químico Seco (PQS) y cada 5 años para cilindros de CO₂, agua y espuma.',
+                    'Cada 5 años para PQS y cada 12 años para CO₂.',
+                    'Únicamente cuando el manómetro marca cero.'
+                ],
+                correct: 1,
+                explanation: 'Según NFPA 10, la prueba hidrostática se realiza cada 5 años en cilindros de CO₂, agua y espuma mecánica, y cada 12 años en extintores de Polvo Químico Seco y agentes limpios.'
+            }
+        ];
+
+        // =========================================================================
+        // ESTADO DE LA APLICACIÓN
+        // =========================================================================
+        let state = {
+            currentView: 'guide',
+            selectedCategory: 'all',
+            searchQuery: '',
+            openItems: new Set([1]), // El ítem 1 inicia abierto
+            quiz: {
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                userAnswers: []
+            }
+        };
+
+        // =========================================================================
+        // NAVEGACIÓN ENTRE VISTAS
+        // =========================================================================
+        function switchView(viewName) {
+            state.currentView = viewName;
+            const guideView = document.getElementById('view-guide');
+            const quizView = document.getElementById('view-quiz');
+            const tabGuide = document.getElementById('tab-guide');
+            const tabQuiz = document.getElementById('tab-quiz');
+
+            if (viewName === 'guide') {
+                guideView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+                
+                tabGuide.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-orange-600 text-white shadow-md';
+                tabQuiz.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400 hover:text-white';
+            } else {
+                guideView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+                
+                tabQuiz.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-orange-600 text-white shadow-md';
+                tabGuide.className = 'flex-1 md:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-400 hover:text-white';
+            }
+        }
+
+        // =========================================================================
+        // RENDERIZADO Y FILTRADO DE LA GUÍA Q&A
+        // =========================================================================
+        function stripHtml(html) {
+            const tmp = document.createElement('DIV');
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || '';
+        }
+
+        function highlightText(htmlString, query) {
+            if (!query || query.trim() === '') return htmlString;
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})(?![^<]*>)`, 'gi');
+            return htmlString.replace(regex, '<mark>$1</mark>');
+        }
+
+        function renderFAQs() {
+            const container = document.getElementById('faq-container');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+            const query = state.searchQuery.trim().toLowerCase();
+
+            const filtered = faqData.filter(item => {
+                const matchesCat = state.selectedCategory === 'all' || item.category === state.selectedCategory;
+                if (!matchesCat) return false;
+                if (!query) return true;
+
+                const plainQuestion = item.question.toLowerCase();
+                const plainAnswer = stripHtml(item.answer).toLowerCase();
+                const plainCat = item.categoryLabel.toLowerCase();
+                return plainQuestion.includes(query) || plainAnswer.includes(query) || plainCat.includes(query);
+            });
+
+            resultsCount.textContent = `Mostrando ${filtered.length} de ${faqData.length} preguntas del protocolo`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filtered.map(item => {
+                const isOpen = query ? true : state.openItems.has(item.id);
+                const highlightedQ = highlightText(item.question, state.searchQuery.trim());
+                const highlightedA = highlightText(item.answer, state.searchQuery.trim());
+
+                return `
+                    <article class="bg-slate-800/75 border ${isOpen ? 'border-orange-500/50 shadow-lg shadow-orange-950/20' : 'border-slate-700/80 hover:border-slate-600'} rounded-2xl overflow-hidden transition-all">
+                        <button 
+                            type="button"
+                            onclick="toggleAccordion(${item.id})"
+                            aria-expanded="${isOpen}"
+                            class="w-full text-left px-5 py-4 flex items-start justify-between gap-4 focus:outline-none group"
+                        >
+                            <div class="space-y-1.5">
+                                <span class="inline-block text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-slate-900 text-orange-400 border border-slate-700/90">
+                                    ${item.categoryLabel}
+                                </span>
+                                <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-orange-300 transition-colors leading-snug">
+                                    ${highlightedQ}
+                                </h3>
+                            </div>
+                            <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0 mt-1 group-hover:border-orange-500/50 transition-colors">
+                                <svg class="w-4 h-4 text-orange-400 transform transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="${isOpen ? 'block' : 'hidden'} px-5 pb-5 pt-2 border-t border-slate-700/60 text-sm text-slate-200 leading-relaxed">
+                            ${highlightedA}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleAccordion(id) {
+            if (state.openItems.has(id)) {
+                state.openItems.delete(id);
+            } else {
+                state.openItems.add(id);
+            }
+            renderFAQs();
+        }
+
+        function toggleAllAccordions(expand) {
+            if (expand) {
+                faqData.forEach(item => state.openItems.add(item.id));
+            } else {
+                state.openItems.clear();
+            }
+            renderFAQs();
+        }
+
+        function setCategory(cat) {
+            state.selectedCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-orange-600 text-white border border-orange-500';
+                } else {
+                    btn.className = 'cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-slate-900 text-slate-300 border border-slate-700 hover:border-orange-500/50';
+                }
+            });
+            renderFAQs();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            state.searchQuery = '';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderFAQs();
+        }
+
+        // Listener de búsqueda en tiempo real
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            const clearBtn = document.getElementById('clear-search');
+            if (state.searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            renderFAQs();
+        });
+
+        // =========================================================================
+        // LÓGICA DEL SIMULADOR / QUIZ DE AUTOEVALUACIÓN
+        // =========================================================================
+        function startQuiz() {
+            state.quiz = {
+                currentIndex: 0,
+                score: 0,
+                answered: false,
+                userAnswers: []
+            };
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-active').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const qIndex = state.quiz.currentIndex;
+            const total = quizQuestions.length;
+            const currentQ = quizQuestions[qIndex];
+            state.quiz.answered = false;
+
+            // Actualizar progreso
+            document.getElementById('quiz-progress-text').textContent = `PREGUNTA ${qIndex + 1} DE ${total}`;
+            document.getElementById('quiz-score-live').textContent = `Puntaje: ${state.quiz.score}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((qIndex + 1) / total) * 100}%`;
+
+            // Enunciado y categoría
+            document.getElementById('quiz-category-badge').textContent = currentQ.category;
+            document.getElementById('quiz-question-text').textContent = currentQ.question;
+
+            // Ocultar feedback y botón siguiente
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            // Renderizar opciones
+            const optionsContainer = document.getElementById('quiz-options');
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsContainer.innerHTML = currentQ.options.map((opt, idx) => `
+                <button 
+                    type="button"
+                    onclick="selectQuizOption(${idx})"
+                    id="quiz-opt-${idx}"
+                    class="w-full text-left p-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-orange-500/60 transition-all flex items-start gap-3.5 group"
+                >
+                    <span class="w-7 h-7 rounded-lg bg-slate-800 group-hover:bg-orange-500/20 text-slate-300 group-hover:text-orange-400 border border-slate-600 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm text-slate-200 leading-snug">${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizOption(selectedIdx) {
+            if (state.quiz.answered) return;
+            state.quiz.answered = true;
+
+            const qIndex = state.quiz.currentIndex;
+            const currentQ = quizQuestions[qIndex];
+            const isCorrect = selectedIdx === currentQ.correct;
+
+            if (isCorrect) {
+                state.quiz.score++;
+            }
+
+            state.quiz.userAnswers.push({
+                question: currentQ.question,
+                selected: currentQ.options[selectedIdx],
+                correct: currentQ.options[currentQ.correct],
+                isCorrect: isCorrect,
+                explanation: currentQ.explanation
+            });
+
+            document.getElementById('quiz-score-live').textContent = `Puntaje: ${state.quiz.score}`;
+
+            // Estilizar opciones
+            currentQ.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-800', 'hover:border-orange-500/60');
+
+                if (idx === currentQ.correct) {
+                    btn.className = 'w-full text-left p-4 rounded-xl bg-emerald-950/40 border-2 border-emerald-500 flex items-start gap-3.5';
+                    btn.querySelector('span').className = 'w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-xl bg-red-950/40 border-2 border-red-500 flex items-start gap-3.5';
+                    btn.querySelector('span').className = 'w-7 h-7 rounded-lg bg-red-500 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5';
+                } else {
+                    btn.className = 'w-full text-left p-4 rounded-xl bg-slate-900/40 border border-slate-800 opacity-50 flex items-start gap-3.5';
+                }
+            });
+
+            // Mostrar feedback técnico
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackEl.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/30 text-emerald-100 text-sm leading-relaxed';
+                feedbackEl.innerHTML = `<strong class="text-emerald-400 block mb-1">✓ Respuesta Correcta</strong>${currentQ.explanation}`;
+            } else {
+                feedbackEl.className = 'p-4 rounded-xl border border-red-500/40 bg-red-950/30 text-red-100 text-sm leading-relaxed';
+                feedbackEl.innerHTML = `<strong class="text-red-400 block mb-1">✕ Respuesta Incorrecta</strong>${currentQ.explanation}`;
+            }
+
+            // Mostrar botón siguiente
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            if (qIndex === quizQuestions.length - 1) {
+                nextBtn.querySelector('span').textContent = 'Ver Resultados Finales';
+            } else {
+                nextBtn.querySelector('span').textContent = 'Siguiente Pregunta';
+            }
+        }
+
+        function nextQuestion() {
+            if (state.quiz.currentIndex < quizQuestions.length - 1) {
+                state.quiz.currentIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-active').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+
+            const score = state.quiz.score;
+            const total = quizQuestions.length;
+            const passed = score >= 8;
+
+            const iconContainer = document.getElementById('result-icon-container');
+            const badge = document.getElementById('result-badge');
+            const title = document.getElementById('result-title');
+            const scoreDisplay = document.getElementById('result-score-display');
+            const message = document.getElementById('result-message');
+
+            scoreDisplay.textContent = `${score} / ${total}`;
+
+            if (passed) {
+                iconContainer.className = 'w-20 h-20 rounded-full bg-emerald-500/15 border-4 border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto';
+                iconContainer.innerHTML = `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+                badge.className = 'text-xs font-mono uppercase px-3 py-1 rounded-full font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+                badge.textContent = 'OPERADOR HABILITADO • APROBADO';
+                title.textContent = '¡Excelente desempeño táctico!';
+                scoreDisplay.className = 'text-4xl sm:text-5xl font-extrabold font-mono text-emerald-400 py-2';
+                message.textContent = 'Demostraste un dominio sólido del protocolo de primera intervención, selección de agentes y criterios de seguridad en yacimientos Oil & Gas.';
+            } else {
+                iconContainer.className = 'w-20 h-20 rounded-full bg-amber-500/15 border-4 border-amber-500 text-amber-400 flex items-center justify-center mx-auto';
+                iconContainer.innerHTML = `<svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>`;
+                badge.className = 'text-xs font-mono uppercase px-3 py-1 rounded-full font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40';
+                badge.textContent = 'REQUIERE REPASO OPERATIVO';
+                title.textContent = 'No alcanzaste el mínimo del 80%';
+                scoreDisplay.className = 'text-4xl sm:text-5xl font-extrabold font-mono text-amber-400 py-2';
+                message.textContent = 'En operaciones con hidrocarburos a presión, cada parámetro es crítico. Revisá el detalle inferior y volvé a realizar la evaluación.';
+            }
+
+            // Renderizar revisión
+            const reviewList = document.getElementById('quiz-review-list');
+            reviewList.innerHTML = state.quiz.userAnswers.map((ans, i) => `
+                <div class="p-3 rounded-xl bg-slate-900/90 border ${ans.isCorrect ? 'border-emerald-500/30' : 'border-red-500/30'} text-xs">
+                    <div class="flex items-start justify-between gap-2 font-bold text-white mb-1">
+                        <span>${i + 1}. ${ans.question}</span>
+                        <span class="${ans.isCorrect ? 'text-emerald-400' : 'text-red-400'} font-mono shrink-0">${ans.isCorrect ? 'OK' : 'ERROR'}</span>
+                    </div>
+                    <p class="text-slate-400">Tu respuesta: <span class="${ans.isCorrect ? 'text-emerald-300' : 'text-red-300'}">${ans.selected}</span></p>
+                    ${!ans.isCorrect ? `<p class="text-emerald-400 mt-0.5">Correcta: ${ans.correct}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Inicializar aplicación al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFAQs();
+        });
+    </script>
+</body>
+</html>
